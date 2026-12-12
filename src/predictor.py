@@ -41,9 +41,14 @@ FEATURE_NAMES = [
 ]
 
 
-# 2. Locate and load the saved SVM model
+# 2. Locate and load the final Logistic Regression pipeline
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = PROJECT_ROOT / "models" / "svm_model.pkl"
+
+MODEL_PATH = (
+    PROJECT_ROOT
+    / "models"
+    / "logistic_regression_final.pkl"
+)
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
